@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>TradingView Lite · 台股日 K</title>
+<link rel="stylesheet" href="style.css"><script src="config.js"></script>
+<script src="vendor/lightweight-charts-5.2.1.js"></script><script type="module" src="app.mjs"></script></head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">L</span><div><strong>TradingView Lite</strong><small>台股日 K 工作台</small></div></div>
+<div class="header-actions"><button id="export">匯出 JSON</button><button id="import">匯入</button><input type="file" id="file" accept=".json,application/json" hidden></div></header>
+<main class="workspace"><aside class="watchlist"><form id="search" class="watch-search"><label class="sr-only" for="code">上市證券代碼</label><input id="code" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" placeholder="上市代碼" required><button class="primary">查詢</button><button id="favorite" type="button" class="favorite">加入自選</button></form><div class="section-title"><h2>我的自選</h2><span id="count">0 / 20</span></div><p class="muted local-note">自選與繪圖可同步 GitHub JSON</p>
+<div class="list-head"><span>商品</span><span>最新價</span><span>漲跌幅</span></div><div id="watch-items"></div>
+<div class="watch-footer"><strong>5 秒批次刷新</strong><p id="batch-info">等待報價</p><p>只查詢自選與目前商品。<br>歷史日 K 僅在查詢時載入。</p></div></aside>
+<section class="chart-workspace" aria-label="K 線與繪圖">
+<div class="chart-controls"><div class="segmented" id="periods"><button data-period="D" class="active">日 K</button><button data-period="W">週 K</button><button data-period="M">月 K</button></div>
+<label class="range-label">初始範圍 <select id="months"><option value="3" selected>一季</option><option value="6">半年</option><option value="12">一年</option></select></label>
+<div class="quote-timing"><span>價格時間 <time id="price-time">尚未取得</time><span id="carried-note" hidden> · 沿用最近有效價</span></span><span>快照更新 <time id="snapshot-time">尚未取得</time></span></div>
+<div class="drawing-controls"><button id="fit">適合視窗</button></div></div>
+<div class="ohlc" id="ohlc"><span>開 <b id="open">—</b></span><span>高 <b id="high">—</b></span><span>低 <b id="low">—</b></span><span>量 <b id="volume">—</b></span><span class="bar-state" id="bar-state">原始股價 · 未還原</span></div>
+<div id="draw-tools" class="draw-toolbar" aria-label="繪圖工具"><button data-tool="select" class="active">游標</button><button data-tool="channel">平行通道</button><button data-tool="trend">趨勢線</button><button data-tool="horizontal">水平線</button><button data-tool="rectangle">矩形</button><label>顏色 <input id="draw-color" type="color" value="#e7b65a"></label><span title="拖線整體移動；拖圓點調整端點；Ctrl+C / Ctrl+V 複製貼上；線條向右延伸">X 對齊 K 棒 · Y 自由 · Ctrl+C / V</span><button id="draw-delete" disabled>刪除選取</button><button id="draw-clear">清除此商品</button><span id="drawing-count">0 個繪圖</span></div>
+<div class="syncbar"><span id="sync-status">繪圖保存在此瀏覽器，可匯出 JSON</span><button id="sync-connect">設定同步密碼</button><button id="sync-load">載入雲端</button><button id="sync-publish">儲存到雲端</button></div>
+<div class="chart-wrap"><div id="chart"></div><div id="draw-hint" hidden></div><div id="loading" role="status">正在載入證交所日 K…</div></div>
+<div class="statusbar"><div><span id="refresh-status">連線準備中</span><span id="history-status">歷史資料載入中</span></div><button id="pause">暫停報價</button></div>
+<div id="notice" role="status" hidden></div>
+<footer><span>行情來源：臺灣證券交易所 TWSE · 盤中為快照，資料時間依來源回傳</span><a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>
+</section></main>
+<div id="toast" role="status" hidden></div>
+<dialog id="sync-dialog"><form method="dialog"><h2>啟用跨裝置儲存</h2><p>輸入 API 轉接服務設定的同步密碼。GitHub token 只存服務端。</p><label>同步密碼 <input id="sync-password" type="password" autocomplete="off" required></label><div><button value="cancel" formnovalidate>取消</button><button value="connect" class="primary">連線</button></div></form></dialog>
+</body></html>

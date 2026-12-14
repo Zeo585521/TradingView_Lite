@@ -1,0 +1,14 @@
+name = "tradingview-lite-quotes"
+main = "index.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Origin has no repository subpath and no trailing slash.
+ALLOWED_ORIGIN = "https://YOUR-GITHUB-USER.github.io"
+# Optional cross-device JSON sync (token and password are Worker secrets).
+# GITHUB_REPOSITORY = "YOUR-GITHUB-USER/TradingView_Lite"
+# GITHUB_BRANCH = "main"
+# SETTINGS_PATH = "state/settings.json"
+# Set secrets with: wrangler secret put GITHUB_TOKEN / wrangler secret put SYNC_KEY
+
+# Intentionally no D1, KV, R2, Durable Object or service bindings.
